@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>පින්බර වෙසක් මංගල්‍යයක් වේවා!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            /* ඔයාගේ 1779288806168.png පින්තූරය මෙතනට සම්බන්ධ කර ඇත */
+            background: url('1779288806168.png') no-repeat center center/cover;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* පසුබිම තවත් ලස්සන සහ අඳුරු කිරීමට */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.75));
+            z-index: 1;
+        }
+
+        /* ප්‍රධාන කාඩ්පත */
+        .vesak-card {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            background: rgba(20, 15, 5, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 50px 40px;
+            border-radius: 25px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 0 40px rgba(255, 165, 0, 0.4);
+            max-width: 600px;
+            width: 90%;
+            animation: cardEntrance 2.5s ease-out forwards;
+        }
+
+        .oil-lamp {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 0 10px #ff9900);
+            animation: flicker 3s infinite alternate;
+        }
+
+        h1 {
+            color: #ffd700;
+            font-size: 2.3rem;
+            margin-bottom: 25px;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+            line-height: 1.4;
+        }
+
+        p {
+            color: #ffffff;
+            font-size: 1.15rem;
+            line-height: 2;
+            margin-bottom: 35px;
+        }
+
+        /* සංගීත බොත්තම */
+        .music-btn {
+            background: linear-gradient(135deg, #ffcc00 0%, #ff6600 100%);
+            border: none;
+            color: #000000;
+            font-weight: bold;
+            padding: 14px 35px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 102, 0, 0.4);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 25px rgba(255, 204, 0, 0.6);
+        }
+
+        @keyframes cardEntrance {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes flicker {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+
+        /* පාවෙන ආලෝක තිත් */
+        .lantern-particle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255,200,80,1) 0%, rgba(255,100,0,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp 8s infinite linear;
+            bottom: -20px;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) translateX(0) scale(0.5); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.4; }
+            100% { transform: translateY(-105vh) translateX(50px) scale(1.2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="vesakAudio" loop>
+        <source src="budu karuna-song..mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="vesak-card">
+        <div class="oil-lamp">🪔</div>
+        <h1>පින්බර වෙසක් මංගල්‍යයක් වේවා!</h1>
+        <p>
+            උතුම් වූ තෙමඟුල සිහිපත් කරන මේ පින්බර වෙසක් සමයේ<br>
+            ඔබ සැමට උතුම් ශ්‍රී සද්ධර්මයේ ආශිර්වාදය ලැබී,<br>
+            සිත් නිවන, සමාදානය සහ සැනසීම පිරි<br>
+            වාසනාවන්ත කාලයක් වේවා!
+        </p>
+        
+        <button class="music-btn" onclick="toggleMusic()">
+            <span id="icon">▶️</span> <span id="text">වෙසක් භක්ති ගීත ශ්‍රවණය කරන්න</span>
+        </button>
+    </div>
+
+    <script>
+        // ආලෝක තිත් සෑදීම
+        for (let i = 0; i < 15; i++) {
+            let particle = document.createElement('div');
+            particle.className = 'lantern-particle';
+            let size = Math.random() * 20 + 10;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.animationDelay = Math.random() * 8 + 's';
+            particle.style.animationDuration = (Math.random() * 5 + 7) + 's';
+            document.body.appendChild(particle);
+        }
+
+        // සින්දුව Play/Pause කිරීම
+        const audio = document.getElementById('vesakAudio');
+        const btnText = document.getElementById('text');
+        const btnIcon = document.getElementById('icon');
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                btnText.innerText = "සංගීතය නවත්වන්න";
+                btnIcon.innerText = "⏸️";
+            } else {
+                audio.pause();
+                btnText.innerText = "වෙසක් භක්ති ගීත ශ්‍රවණය කරන්න";
+                btnIcon.innerText = "▶️";
+            }
+        }
+    </script>
+</body>
+</html>
